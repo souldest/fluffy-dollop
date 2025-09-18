@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI & Data Solutions – Data Science, Machine Learning & Business Intelligence</title>
+  <meta name="description" content="AI & Data Solutions bietet professionelle Data Science, Machine Learning, AI, Business Intelligence und Data Engineering Services. Maßgeschneiderte Datenlösungen für Unternehmen.">
+  <meta name="keywords" content="Data Science, Machine Learning, AI, Business Intelligence, Predictive Analytics, Generative AI, Data Engineering, ETL, Dashboards, Digitalisierung">
+  <meta name="author" content="AI & Data Solutions">
+  
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="AI & Data Solutions – Data Science, Machine Learning & Business Intelligence">
+  <meta property="og:description" content="Maßgeschneiderte Lösungen für Unternehmen in Data Science, Machine Learning, AI, Business Intelligence und Data Engineering.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.ai-data-solutions.de/">
+  <meta property="og:image" content="https://www.ai-data-solutions.de/logo.png">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI & Data Solutions – Data Science, Machine Learning & Business Intelligence">
+  <meta name="twitter:description" content="Professionelle Data Science, Machine Learning, AI, Business Intelligence und Data Engineering Services für Unternehmen.">
+  <meta name="twitter:image" content="https://www.ai-data-solutions.de/logo.png">
+
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "AI & Data Solutions",
+    "url": "https://www.ai-data-solutions.de/",
+    "logo": "https://www.ai-data-solutions.de/logo.png",
+    "sameAs": [
+      "https://www.linkedin.com/company/ai-data-solutions",
+      "https://twitter.com/ai_data_solutions"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+49 176 31591931",
+      "contactType": "Customer Service",
+      "email": "estaghvirou.b@gmail.com",
+      "areaServed": "DE"
+    }
+  }
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Navigation -->
+  <header class="bg-gray-900 text-white shadow-md fixed w-full z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <img src="logo.png" alt="AI & Data Solutions Logo" class="h-8 w-8 rounded-full">
+        <span class="text-xl font-bold text-indigo-400">AI & Data Solutions</span>
+      </div>
+      <nav class="space-x-4 hidden md:flex">
+        <button id="lang-de" class="px-2 py-1 bg-indigo-600 rounded hover:bg-indigo-500">DE</button>
+        <button id="lang-en" class="px-2 py-1 bg-gray-700 rounded hover:bg-gray-600">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-indigo-600 text-white h-screen flex items-center justify-center text-center">
+    <div>
+      <h1 class="text-5xl font-bold mb-4" data-de="AI & Data Solutions" data-en="AI & Data Solutions"></h1>
+      <p class="text-xl" data-de="Intelligente Datenlösungen für Ihr Business" data-en="Intelligent Data Solutions for Your Business"></p>
+    </div>
+  </section>
+
+  <!-- Über uns -->
+  <section id="about" class="py-16 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl font-bold text-center text-indigo-600 mb-8" data-de="Über uns" data-en="About Us"></h2>
+      <p class="text-lg text-gray-700 leading-relaxed" 
+         data-de="AI & Data Solutions ist ein Team von erfahrenen Data Analysts, Data Scientists und Beratern mit über 15 Jahren Erfahrung in Datenanalyse, Statistik, Machine Learning, Data Engineering und Generative AI. Wir entwickeln maßgeschneiderte Lösungen, die Unternehmen helfen, datengetrieben zu arbeiten, Prozesse zu optimieren und Wettbewerbsvorteile zu erzielen. Unser Know-how reicht von Automobilindustrie und Finanzwesen bis hin zu Transport, Versicherung und Marketing." 
+         data-en="AI & Data Solutions is a team of experienced Data Analysts, Data Scientists, and consultants with over 15 years of experience in data analysis, statistics, machine learning, data engineering, and generative AI. We develop tailored solutions that help businesses become data-driven, optimize processes, and gain competitive advantages. Our expertise spans automotive, finance, transport, insurance, and marketing."></p>
+    </div>
+  </section>
+
+  <!-- Leistungen -->
+  <!-- ...Der Rest deiner HTML bleibt unverändert, nur ALT-Texte und Header beibehalten... -->
+
+  <!-- JavaScript Sprachumschaltung -->
+  <script>
+    const langButtons = { de: document.getElementById('lang-de'), en: document.getElementById('lang-en') };
+    const elements = document.querySelectorAll('[data-de]');
+
+    function setLanguage(lang) {
+      elements.forEach(el => {
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'BUTTON') {
+          el.value = el.getAttribute(`data-${lang}`) || el.value;
+        } else {
+          el.textContent = el.getAttribute(`data-${lang}`) || el.textContent;
+        }
+      });
+      Object.keys(langButtons).forEach(l => {
+        langButtons[l].classList.toggle('bg-indigo-600', l === lang);
+        langButtons[l].classList.toggle('bg-gray-700', l !== lang);
+      });
+    }
+
+    langButtons.de.addEventListener('click', () => setLanguage('de'));
+    langButtons.en.addEventListener('click', () => setLanguage('en'));
+
+    setLanguage('de');
+  </script>
+
+</body>
+</html>
